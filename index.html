@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Owl AI — Smart, kind, nocturnal</title>
+  <meta name="description" content="Owl AI — playful demo site showcasing a responsive UI and a small interactive chat demo." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <!-- simple owl logo -->
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="26" r="6"/><circle cx="44" cy="26" r="6"/><path d="M6 46c8-8 20-10 28-10s20 2 28 10"/><path d="M16 14c6-6 28-6 34 0"/></g></svg>
+        <span>Owl AI</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
+        <button id="cta" class="btn">Try Owl</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-left">
+          <h1>Owl AI — Insightful help, midnight or noon.</h1>
+          <p>Smart suggestions, quick drafts, and friendly explanations — built around simplicity and privacy. Great for prototypes, learning, and tiny side-projects.</p>
+
+          <div class="cta-row">
+            <button id="open-demo" class="btn primary">Open Live Demo</button>
+            <a class="link" href="#features">See features →</a>
+          </div>
+
+        </div>
+
+        <aside class="hero-right" aria-hidden="false">
+          <div class="card feature-card">
+            <h3>Live demo</h3>
+            <p>Ask Owl AI a short question. It replies with a friendly, simulated response and occasionally pulls a live quote for flavor.</p>
+            <button id="open-mini" class="btn subtle">Launch mini chat</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="features" class="features container">
+      <h2>Features</h2>
+      <div class="grid">
+        <article class="feature">
+          <h3>Responsive UI</h3>
+          <p>Designed mobile-first — looks great on phones and large screens.</p>
+        </article>
+
+        <article class="feature">
+          <h3>Interactive Chat</h3>
+          <p>Ask the Owl — typing animation, simulated thinking, and optional quote fetch.</p>
+        </article>
+
+        <article class="feature">
+          <h3>Lightweight & Accessible</h3>
+          <p>Semantic HTML, keyboard-accessible controls, and readable contrast.</p>
+        </article>
+
+        <article class="feature">
+          <h3>Polished Micro-interactions</h3>
+          <p>Button animations, smooth transitions, and a friendly modal experience.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="demo" class="demo container">
+      <h2>Ask Owl AI</h2>
+
+      <div class="chat-shell" aria-live="polite">
+        <div id="messages" class="messages" role="log" aria-atomic="false"></div>
+
+        <form id="ask-form" class="composer" aria-label="Ask Owl AI">
+          <input id="prompt" class="input" type="text" placeholder="Ask something small (eg. 'Idea for app', 'Explain recursion')" autocomplete="off" required maxlength="200"/>
+          <button id="send" class="btn primary" type="submit">Ask</button>
+        </form>
+
+        <div class="controls">
+          <label class="checkbox">
+            <input id="useQuote" type="checkbox" checked /> Include a live quote occasionally
+          </label>
+          <button id="clear" class="btn subtle">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="footer-cta container">
+      <p>Want the source? Copy the three files and tweak anything — Owl AI is friendly like that.</p>
+    </section>
+  </main>
+
+  <!-- Modal (hidden until triggered) -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel" role="document">
+      <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+      <h3>Mini Chat</h3>
+      <div class="mini-messages" id="mini-messages" role="log"></div>
+
+      <form id="mini-form" class="composer mini" aria-label="Mini chat">
+        <input id="mini-prompt" class="input" placeholder="Ask Owl something..." required maxlength="140"/>
+        <button class="btn primary" type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

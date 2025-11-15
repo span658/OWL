@@ -1,0 +1,84 @@
+:root{
+  --bg:#f6f8fb; --card:#ffffff; --muted:#6b7280; --accent:#5b8def; --glass: rgba(255,255,255,0.7);
+  --radius:12px; --shadow: 0 10px 30px rgba(13,20,45,0.08);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:linear-gradient(180deg,#f7fbff 0%, #f6f8fb 40%); color:#0f1724;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+
+/* container */
+.container{max-width:1100px;margin:0 auto;padding:20px;}
+
+/* header */
+.site-header{backdrop-filter:saturate(120%) blur(4px); position:sticky; top:0; z-index:40; background:transparent;}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0;}
+.brand{display:flex;gap:10px;align-items:center;color:var(--accent);text-decoration:none;font-weight:700}
+.brand svg{width:36px;height:36px}
+.nav a{margin-right:14px;color:var(--muted);text-decoration:none;font-weight:600}
+.nav .btn{vertical-align:middle}
+
+/* hero */
+.hero{padding:36px 0;}
+.hero-inner{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.hero-left{flex:1;min-width:260px}
+.hero-left h1{font-size:clamp(20px,4.4vw,36px);margin:0 0 12px}
+.hero-left p{color:var(--muted);margin:0 0 18px}
+.cta-row{display:flex;gap:12px;align-items:center}
+.link{color:var(--muted);text-decoration:none;font-weight:600}
+
+/* hero card */
+.hero-right{width:320px;min-width:240px}
+.feature-card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* buttons */
+.btn{border:0;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600;transition:transform .18s ease,box-shadow .18s ease}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(91,141,239,0.18)}
+.btn.subtle{background:transparent;color:var(--accent);border:1px solid rgba(91,141,239,0.12)}
+.btn:hover{transform:translateY(-3px)}
+
+/* features */
+.features{padding:8px 0 28px}
+.features h2{margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px}
+.feature{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 6px 16px rgba(10,10,25,0.04)}
+
+/* demo/chat */
+.demo{padding:10px 0 48px}
+.chat-shell{background:linear-gradient(180deg,#ffffff, #fbfdff);padding:18px;border-radius:14px;box-shadow:var(--shadow)}
+.messages{height:260px;overflow:auto;padding:12px;border-radius:10px;border:1px solid #f1f5f9;background:linear-gradient(180deg,#fbfcff, #ffffff)}
+.message{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.message.own{flex-direction:row-reverse}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#7cc3ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+.bubble{max-width:78%;padding:10px 12px;border-radius:10px;background:#fff;box-shadow:0 6px 18px rgba(10,10,25,0.04)}
+.time{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* composer */
+.composer{display:flex;gap:10px;margin-top:12px}
+.input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid #e6eef9;background:transparent}
+.controls{display:flex;align-items:center;gap:12px;margin-top:10px}
+.checkbox{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
+
+/* footer */
+.footer-cta{padding:26px 0;text-align:center;color:var(--muted)}
+
+/* modal */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,12,20,0.25);opacity:0;pointer-events:none;transition:opacity .18s ease}
+.modal[open], .modal.show{opacity:1;pointer-events:auto}
+.modal-panel{width:min(640px,92%);background:var(--card);border-radius:12px;padding:18px;box-shadow:0 20px 60px rgba(10,10,25,0.2);position:relative}
+.modal-close{position:absolute;right:12px;top:8px;border:0;background:transparent;font-size:22px}
+
+/* mini messages */
+.mini-messages{height:220px;overflow:auto;padding:12px;border-radius:8px;border:1px solid #f1f5f9;background:linear-gradient(180deg,#fff,#fbfdff);margin-bottom:10px}
+
+/* responsive tweaks */
+@media (max-width:720px){
+  .hero-inner{flex-direction:column-reverse}
+  .hero-right{width:100%}
+  .messages{height:200px}
+}
